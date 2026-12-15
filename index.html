@@ -23,7 +23,7 @@ header h1{font:600 17px Prompt;margin:0;line-height:1.2}header small{color:var(-
 .ib{background:var(--glass);border:1px solid var(--gb);border-radius:11px;padding:9px 13px;cursor:pointer;transition:.2s}
 .ib:hover{border-color:var(--a);box-shadow:0 0 0 3px #38bdf833}
 .hero{text-align:center;padding:64px 20px 30px;max-width:900px;margin:0 auto}
-.hero h2{font:700 clamp(32px,6vw,58px)/1.15 Prompt;margin:0 0 10px;background:linear-gradient(100deg,var(--ink) 20%,var(--a) 55%,var(--c));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font:700 clamp(32px,6vw,58px)/1.15 Prompt;margin:0 0 10px}
 @keyframes sh{to{background-position:200% center}}
 .hero p{margin:0 auto 26px;color:var(--mute);max-width:560px}
 .sb{position:relative;max-width:580px;margin:0 auto}.sb>i{position:absolute;left:18px;top:17px;color:var(--mute)}
@@ -98,7 +98,7 @@ tr:hover td{background:var(--glass)}.sw{display:inline-grid;place-items:center;w
 
 <script>
 /* ===== ตั้งค่า: ใส่ URL ของ Web app (Apps Script) ที่ Deploy แล้ว ===== */
-const API='https://script.google.com/macros/s/วาง_DEPLOYMENT_ID_ตรงนี้/exec';
+const API='https://script.google.com/macros/s/AKfycbyse9HHS_4ufcnO99gUT3EYfsdnDkM2g_DIZijN9zxsRM2PpKBGAVBXD0Oy7zK9KmiJ/exec';
 
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -132,7 +132,10 @@ $('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');
 if(!RM&&!list)c.style.transform=`rotateX(${((r.height/2-y)/r.height*8).toFixed(2)}deg) rotateY(${((x-r.width/2)/r.width*8).toFixed(2)}deg) translateY(-4px)`});
 $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 /* โหลดข้อมูล: แสดงแคชก่อน แล้วอัปเดตจากชีต */
-function load(){return fetch(API+'?action=list').then(r=>r.json()).then(d=>{if(!d.ok)throw 0;S=d.systems;ls.set('sys',S);draw()}).catch(()=>{if(!S.length)$('#grid').innerHTML='<div class="empty">โหลดข้อมูลไม่สำเร็จ ตรวจสอบค่า API ในไฟล์ index.html</div>';else toast('ออฟไลน์: แสดงข้อมูลที่บันทึกไว้')})}
+function showErr(m){if(S.length){toast('แสดงข้อมูลที่บันทึกไว้ในเครื่อง');return}$('#grid').innerHTML='<div class="empty">'+m+'<br><br><button class="btn" onclick="load()">ลองใหม่</button></div>'}
+function load(){if(/วาง_|DEPLOYMENT/.test(API)){showErr('ยังไม่ได้ตั้งค่า URL ของ API ในไฟล์ index.html');return Promise.resolve()}
+return fetch(API+'?action=list').then(r=>r.text()).then(t=>{let d;try{d=JSON.parse(t)}catch(e){throw new Error('HTML')}if(!d.ok)throw new Error('API');S=d.systems;ls.set('sys',S);draw()})
+.catch(e=>showErr(e.message==='HTML'?'เซิร์ฟเวอร์ไม่อนุญาตให้ผู้ใช้ทั่วไปเข้าถึงข้อมูล<br>ผู้ดูแลต้อง Deploy เว็บแอปโดยตั้ง "ผู้ที่เข้าถึงได้" เป็น "ทุกคน (Anyone)"':'เชื่อมต่อข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ต หรือ URL ของ API'))}
 if(S.length)draw();load();
 /* ===== ผู้ดูแลระบบ ===== */
 function open_(t,h){$('#dt').textContent=t;$('#dbody').innerHTML=h;if(!dl.open)dl.showModal()}
