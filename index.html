@@ -105,7 +105,7 @@ const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json()).then(r=>{if(!r.ok)throw new Error(r.error||'ผิดพลาด');return r});
 const ICONS=['database','link','envelope-open-text','user-tie','clipboard-list','landmark-flag','people-group','photo-film','coins','id-card','file-signature','check-to-slot','headset','boxes-stacked','calendar-days','map-location-dot','qrcode','chart-column','folder-open','globe','print','scale-balanced'].map(i=>'fa-solid fa-'+i);
 let S=ls.get('sys',[]),cat='ทั้งหมด',pins=ls.get('pins',[]),tok=null,AD=null,icon=ICONS[0],eid='',list=ls.get('list',false);
-const RM=true; // ปิดเอฟเฟกต์เคลื่อนไหว (เอียง 3D / นับตัวเลข) ตั้งเป็น false เพื่อเปิดกลับ
+const RM=false; // ปิดเอฟเฟกต์เคลื่อนไหว (เอียง 3D / นับตัวเลข) ตั้งเป็น false เพื่อเปิดกลับ
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 /* นาฬิกา พ.ศ. */
 (function tick(){const d=new Date();$('#cd').textContent=d.toLocaleDateString('th-TH',{dateStyle:'long'});$('#ct').textContent=d.toLocaleTimeString('th-TH')+' น.';setTimeout(tick,1000)})();
