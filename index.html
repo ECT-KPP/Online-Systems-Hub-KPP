@@ -98,7 +98,7 @@ tr:hover td{background:var(--glass)}.sw{display:inline-grid;place-items:center;w
 
 <script>
 /* ===== ตั้งค่า: ใส่ URL ของ Web app (Apps Script) ที่ Deploy แล้ว ===== */
-const API='https://script.google.com/macros/s/วาง_DEPLOYMENT_ID_ตรงนี้/exec';
+const API='https://script.google.com/macros/s/AKfycbyse9HHS_4ufcnO99gUT3EYfsdnDkM2g_DIZijN9zxsRM2PpKBGAVBXD0Oy7zK9KmiJ/exec';
 
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
